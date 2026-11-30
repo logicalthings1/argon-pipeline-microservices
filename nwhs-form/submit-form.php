@@ -354,7 +354,6 @@ try {
                 'content'     => $emailBody
             ],
             'toRecipients'  => [['emailAddress' => ['address' => 'info@nwhsmiles.com']]],
-            'bccRecipients' => [['emailAddress' => ['address' => 'art@logicalthings.com']]],
             'replyTo'       => [['emailAddress' => ['address' => $email, 'name' => $fullName]]]
         ],
         'saveToSentItems' => 'true'

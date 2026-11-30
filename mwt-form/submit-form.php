@@ -328,7 +328,6 @@ $smtpUser  = getenv('SMTP_USER') ?: 'me@marianwthompson.com';
 $smtpPass  = getenv('SMTP_PASS');
 $smtpPort  = (int)(getenv('SMTP_PORT') ?: 465);
 $recipient = getenv('RECIPIENT_EMAIL') ?: 'me@marianwthompson.com';
-$bcc       = getenv('BCC_EMAIL') ?: '';
 
 try {
     $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
@@ -353,14 +352,6 @@ try {
         }
     }
 
-    if (!empty($bcc)) {
-        foreach (explode(',', $bcc) as $bccItem) {
-            $cleanBcc = trim($bccItem);
-            if ($cleanBcc !== '') {
-                $mail->addBCC($cleanBcc);
-            }
-        }
-    }
 
     $mail->addReplyTo((string)$email, $senderName);
 
