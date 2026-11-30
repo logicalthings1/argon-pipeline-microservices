@@ -117,6 +117,8 @@ for entry in "${SERVICES_TO_DEPLOY[@]}"; do
       --project="$PROJECT" \
       --region="$REGION" \
       --service-account="ap-runtime@mercury-499921.iam.gserviceaccount.com" \
+      --clear-base-image \
+      --max-instances=3 \
       --source=. \
       --quiet)
   fi
@@ -162,8 +164,8 @@ else
     fi
   done
 
-  # Purge Cloud Build tarball archives from Google Cloud Storage
-  gsutil -m rm -r "gs://${PROJECT}_cloudbuild/source/**" 2>/dev/null || true
+  # Purge Cloud Build & Cloud Run source staging tarballs from Google Cloud Storage
+  gcloud storage rm -r "gs://run-sources-${PROJECT}-${REGION}/**" "gs://${PROJECT}_cloudbuild/source/**" --quiet 2>/dev/null || true
 fi
 
 echo ""
