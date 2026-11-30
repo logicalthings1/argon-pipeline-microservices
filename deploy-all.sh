@@ -116,6 +116,7 @@ for entry in "${SERVICES_TO_DEPLOY[@]}"; do
     (cd "$svc_dir" && gcloud run deploy "$svc_name" \
       --project="$PROJECT" \
       --region="$REGION" \
+      --service-account="ap-runtime@mercury-499921.iam.gserviceaccount.com" \
       --source=. \
       --quiet)
   fi

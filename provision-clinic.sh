@@ -155,6 +155,7 @@ gcloud run deploy "$SERVICE_NAME" \
   --region "$REGION" \
   --platform managed \
   --allow-unauthenticated \
+  --service-account="ap-runtime@mercury-499921.iam.gserviceaccount.com" \
   --clear-base-image \
   --max-instances=3 \
   --set-env-vars="$ENV_VARS" \
