@@ -9,6 +9,18 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// =========================================================================
+// 0.5 STRICT API ORIGIN GATE (403 FORBIDDEN FOR UNAUTHORIZED ORIGINS)
+// =========================================================================
+$allowed_env = getenv('CLIENT_DOMAIN') ?: 'https://www.leanderpediatricdentistry.com;https://leanderpediatricdentistry.com;https://lpd.argonpipeline.com';
+$allowed_origins = array_filter(array_map(static fn($o) => rtrim(trim($o), '/'), explode(';', $allowed_env)));
+$request_origin = rtrim(trim($_SERVER['HTTP_ORIGIN'] ?? ''), '/');
+if ($request_origin === '' || !in_array($request_origin, $allowed_origins, true)) {
+    http_response_code(403);
+    echo json_encode(['status' => 'error', 'success' => false, 'message' => 'Forbidden origin.']);
+    exit;
+}
+
 // -----------------------------------------------------------------------------
 // 1. Honeypot Check (Bot trap)
 // -----------------------------------------------------------------------------
